@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mohammad Reza Maleki — Software Engineer</title>
 <meta name="description" content="Software Engineer & Problem Solver. Creator of VTT, Lyricsify, fetchtune, and LinkLens.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>𓅓</text></svg>">
 <style>
   :root {
     --bg: #09090b;
@@ -21,7 +22,6 @@
     --pill-active: #27272a;
     --accent: #38bdf8;
     --python-color: #3572A5;
-    box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -33,7 +33,7 @@
     --dim: #52525b;
     --muted: #a1a1aa;
     --line: #e4e4e7;
-    --card-bg: rgba(255, 255, 255, 0.8);
+    --card-bg: rgba(255, 255, 255, 0.82);
     --card-hover: #ffffff;
     --card-border: rgba(0, 0, 0, 0.07);
     --card-border-hover: rgba(0, 0, 0, 0.15);
@@ -59,13 +59,12 @@
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding: 11vh 20px 48px;
+    padding: clamp(44px, 11vh, 96px) 20px 48px;
     transition: opacity .35s ease;
   }
 
   body.fade-out { opacity: 0; }
 
-  /* دکمه تغییر تم در گوشه بالا */
   .theme-toggle {
     position: fixed;
     top: calc(20px + env(safe-area-inset-top, 0px));
@@ -80,7 +79,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: color .2s ease, transform .2s ease, border-color .2s ease;
+    transition: color .2s ease, transform .2s ease, border-color .2s ease, background .2s ease;
     z-index: 10;
   }
   .theme-toggle:hover {
@@ -88,15 +87,28 @@
     border-color: var(--card-border-hover);
     transform: rotate(12deg);
   }
+  .theme-toggle:focus-visible,
+  .nav button:focus-visible,
+  .repo:focus-visible,
+  .see-all:focus-visible,
+  .socials a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
   .theme-toggle svg { width: 17px; height: 17px; fill: currentColor; }
 
   .wrap {
     width: 100%;
     max-width: 460px;
     text-align: center;
+    animation: enterUp .45s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  /* نماد جغد با انیمیشن شناور بسیار ظریف */
+  @keyframes enterUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   .glyph-wrap {
     display: inline-flex;
     align-items: center;
@@ -121,7 +133,6 @@
     color: var(--fg);
   }
 
-  /* تایپ‌رایتر نام */
   .name {
     font-family: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
     font-size: 16px;
@@ -146,7 +157,6 @@
     letter-spacing: 0.01em;
   }
 
-  /* تب‌های کپسولی مدرن */
   .nav {
     display: inline-flex;
     align-items: center;
@@ -192,7 +202,6 @@
     color: var(--fg);
   }
 
-  /* انیمیشن باز شدن نرم پنل‌ها بدون محدودیت ارتفاع */
   .panel-collapse {
     display: grid;
     grid-template-rows: 0fr;
@@ -219,7 +228,6 @@
     gap: 10px;
   }
 
-  /* کارت‌های ریپازیتوری */
   .repo {
     display: block;
     text-decoration: none;
@@ -294,7 +302,6 @@
     display: inline-block;
   }
 
-  /* طراحی تایم‌لاین برای بخش رزومه */
   .timeline {
     position: relative;
     padding-left: 18px;
@@ -360,7 +367,6 @@
     background: var(--pill-bg);
   }
 
-  /* آیکون‌های شبکه اجتماعی */
   .socials {
     display: flex;
     align-items: center;
@@ -387,17 +393,24 @@
     background: var(--pill-active);
   }
   .socials svg { width: 17px; height: 17px; fill: currentColor; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
 
-  <!-- دکمه تغییر دستی تم -->
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Switch theme">
-    <svg id="themeIcon" viewBox="0 0 24 24"></svg>
+    <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
   </button>
 
   <main class="wrap">
-    <div class="glyph-wrap">
+    <div class="glyph-wrap" aria-hidden="true">
       <div class="glyph">𓅓</div>
     </div>
 
@@ -406,51 +419,50 @@
 
     <nav class="nav" aria-label="Sections">
       <button id="devToggle" aria-expanded="false" aria-controls="repos">
-        Developer <span class="caret">▾</span>
+        Developer <span class="caret" aria-hidden="true">▾</span>
       </button>
       <button id="resumeToggle" aria-expanded="false" aria-controls="resumePanel">
-        Problem Solver <span class="caret">▾</span>
+        Problem Solver <span class="caret" aria-hidden="true">▾</span>
       </button>
     </nav>
 
-    <!-- پنل پروژه‌ها -->
     <div class="panel-collapse" id="repos">
       <div class="panel-inner">
         <div class="panel-content">
           <a class="repo" href="https://momalekiii.github.io/VTT" target="_blank" rel="noopener">
             <div class="repo-top">
-              <span class="repo-name">VTT <span class="repo-arrow">↗</span></span>
-              <span class="repo-stars" data-repo="VTT">★ 12</span>
+              <span class="repo-name">VTT <span class="repo-arrow" aria-hidden="true">↗</span></span>
+              <span class="repo-stars" data-repo="VTT" aria-label="GitHub stars">★ 12</span>
             </div>
             <div class="repo-desc">Extract Speech/Text from Video with high accuracy</div>
-            <div class="repo-meta"><span class="lang-dot"></span> Python</div>
+            <div class="repo-meta"><span class="lang-dot" aria-hidden="true"></span> Python</div>
           </a>
 
           <a class="repo" href="https://momalekiii.github.io/lyricsify" target="_blank" rel="noopener">
             <div class="repo-top">
-              <span class="repo-name">Lyricsify <span class="repo-arrow">↗</span></span>
-              <span class="repo-stars" data-repo="Lyricsify">★ 6</span>
+              <span class="repo-name">Lyricsify <span class="repo-arrow" aria-hidden="true">↗</span></span>
+              <span class="repo-stars" data-repo="Lyricsify" aria-label="GitHub stars">★ 6</span>
             </div>
             <div class="repo-desc">Search and display synchronized song lyrics from the CLI</div>
-            <div class="repo-meta"><span class="lang-dot"></span> Python</div>
+            <div class="repo-meta"><span class="lang-dot" aria-hidden="true"></span> Python</div>
           </a>
 
           <a class="repo" href="https://momalekiii.github.io/fetchtune" target="_blank" rel="noopener">
             <div class="repo-top">
-              <span class="repo-name">fetchtune <span class="repo-arrow">↗</span></span>
-              <span class="repo-stars" data-repo="fetchtune">★ 2</span>
+              <span class="repo-name">fetchtune <span class="repo-arrow" aria-hidden="true">↗</span></span>
+              <span class="repo-stars" data-repo="fetchtune" aria-label="GitHub stars">★ 2</span>
             </div>
             <div class="repo-desc">Universal music metadata resolver for Python</div>
-            <div class="repo-meta"><span class="lang-dot"></span> Python</div>
+            <div class="repo-meta"><span class="lang-dot" aria-hidden="true"></span> Python</div>
           </a>
 
           <a class="repo" href="https://github.com/momalekiii/LinkLens" target="_blank" rel="noopener">
             <div class="repo-top">
-              <span class="repo-name">LinkLens <span class="repo-arrow">↗</span></span>
-              <span class="repo-stars" data-repo="LinkLens">★ 1</span>
+              <span class="repo-name">LinkLens <span class="repo-arrow" aria-hidden="true">↗</span></span>
+              <span class="repo-stars" data-repo="LinkLens" aria-label="GitHub stars">★ 1</span>
             </div>
             <div class="repo-desc">Smart URL analyzer and link preview inspector</div>
-            <div class="repo-meta"><span class="lang-dot"></span> Python</div>
+            <div class="repo-meta"><span class="lang-dot" aria-hidden="true"></span> Python</div>
           </a>
 
           <a class="see-all" href="https://github.com/momalekiii?tab=repositories" target="_blank" rel="noopener">
@@ -460,7 +472,6 @@
       </div>
     </div>
 
-    <!-- پنل سوابق و رزومه -->
     <div class="panel-collapse" id="resumePanel">
       <div class="panel-inner">
         <div class="panel-content">
@@ -475,10 +486,10 @@
 
             <div class="timeline-item">
               <div class="repo-top">
-                <span class="repo-name">Python &amp; Open-Source Developer</span>
+                <span class="repo-name">Python &amp; Open-Source Builder</span>
                 <span class="timeline-date">2021–Present</span>
               </div>
-              <div class="repo-desc">Building CLI tools, automation scripts, and backend services in Python &amp; Go</div>
+              <div class="repo-desc">CLI tools, automation utilities &amp; learning Go</div>
             </div>
 
             <div class="timeline-item">
@@ -505,19 +516,18 @@
       </div>
     </div>
 
-    <!-- شبکه‌های اجتماعی -->
     <div class="socials">
       <a href="https://x.com/momalekiii" target="_blank" rel="noopener" aria-label="X / Twitter">
-        <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7-6.3 7H1.3l8.2-9.3L1 2h7.2l5 6.6L18.9 2zm-1.2 18h1.7L7.4 4h-1.8l12.1 16z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7-6.3 7H1.3l8.2-9.3L1 2h7.2l5 6.6L18.9 2zm-1.2 18h1.7L7.4 4h-1.8l12.1 16z"/></svg>
       </a>
       <a href="https://github.com/momalekiii" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.2c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.61-3.37-1.21-3.37-1.21-.46-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.55 2.36 1.11 2.93.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.2C22 6.58 17.52 2 12 2z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.2c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.61-3.37-1.21-3.37-1.21-.46-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.55 2.36 1.11 2.93.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.2C22 6.58 17.52 2 12 2z"/></svg>
       </a>
       <a href="https://linkedin.com/in/momalekiii" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
       </a>
       <a href="https://instagram.com/momalekiii" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.78.22 2.41.46a4.9 4.9 0 0 1 1.77 1.15c.5.5.87 1.1 1.15 1.77.24.63.41 1.35.46 2.41C21.96 8.94 22 9.28 22 12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.78-.46 2.41a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.63.24-1.35.41-2.41.46-1.06.05-1.4.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.78-.22-2.41-.46a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.24-.63-.41-1.35-.46-2.41C2.04 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.78.46-2.41a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.44 2.55c.63-.24 1.35-.41 2.41-.46C8.91 2.04 9.25 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-8.4a1.17 1.17 0 1 0 0-2.34 1.17 1.17 0 0 0 0 2.34z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.78.22 2.41.46a4.9 4.9 0 0 1 1.77 1.15c.5.5.87 1.1 1.15 1.77.24.63.41 1.35.46 2.41C21.96 8.94 22 9.28 22 12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.78-.46 2.41a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.63.24-1.35.41-2.41.46-1.06.05-1.4.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.78-.22-2.41-.46a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.24-.63-.41-1.35-.46-2.41C2.04 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.78.46-2.41a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.44 2.55c.63-.24 1.35-.41 2.41-.46C8.91 2.04 9.25 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-8.4a1.17 1.17 0 1 0 0-2.34 1.17 1.17 0 0 0 0 2.34z"/></svg>
       </a>
     </div>
   </main>
@@ -527,6 +537,8 @@
     const panel = document.getElementById('repos');
     const resumeBtn = document.getElementById('resumeToggle');
     const resumePanel = document.getElementById('resumePanel');
+    const STAR_CACHE_KEY = 'gh_stars_cache_v1';
+    const STAR_CACHE_TTL = 1000 * 60 * 60; // 1 hour
     let starsLoaded = false;
 
     function closePanel(p, b) {
@@ -554,36 +566,66 @@
 
     const fullResumeLink = document.getElementById('fullResumeLink');
     fullResumeLink.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const href = fullResumeLink.href;
       document.body.classList.add('fade-out');
       setTimeout(() => { window.location.href = href; }, 320);
     });
 
+    function applyStarCount(span, count) {
+      const newText = `★ ${count}`;
+      if (span.textContent.trim() === newText) return;
+      span.style.opacity = '0';
+      setTimeout(() => {
+        span.textContent = newText;
+        span.style.opacity = '1';
+      }, 200);
+    }
+
     async function loadLiveStars() {
-      const spans = document.querySelectorAll('.repo-stars[data-repo]');
-      spans.forEach(async (span) => {
-        const repo = span.getAttribute('data-repo');
-        try {
+      const spans = [...document.querySelectorAll('.repo-stars[data-repo]')];
+      if (!spans.length) return;
+
+      try {
+        const cachedRaw = localStorage.getItem(STAR_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (Date.now() - cached.ts < STAR_CACHE_TTL && cached.data) {
+            spans.forEach((span) => {
+              const repo = span.getAttribute('data-repo');
+              if (typeof cached.data[repo] === 'number') {
+                applyStarCount(span, cached.data[repo]);
+              }
+            });
+            return;
+          }
+        }
+      } catch (e) {}
+
+      const updated = {};
+      await Promise.allSettled(
+        spans.map(async (span) => {
+          const repo = span.getAttribute('data-repo');
           const res = await fetch(`https://api.github.com/repos/momalekiii/${repo}`, {
             headers: { Accept: 'application/vnd.github+json' }
           });
           if (!res.ok) return;
           const data = await res.json();
           if (typeof data.stargazers_count === 'number') {
-            const newText = `★ ${data.stargazers_count}`;
-            if (span.textContent.trim() === newText) return;
-            span.style.opacity = '0';
-            setTimeout(() => {
-              span.textContent = newText;
-              span.style.opacity = '1';
-            }, 220);
+            updated[repo] = data.stargazers_count;
+            applyStarCount(span, data.stargazers_count);
           }
+        })
+      );
+
+      if (Object.keys(updated).length > 0) {
+        try {
+          localStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: updated }));
         } catch (e) {}
-      });
+      }
     }
 
-    // مدیریت تم (بر اساس ساعت سیستم + قابلیت تغییر دستی)
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
     const sunPath = '<path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/>';
@@ -595,33 +637,46 @@
     }
 
     (function initTheme() {
-      const saved = sessionStorage.getItem('user_theme');
-      if (saved) {
-        setTheme(saved);
-      } else {
-        const hour = new Date().getHours();
-        const isDark = hour >= 18 || hour < 7;
-        setTheme(isDark ? 'dark' : 'light');
+      try {
+        const saved = localStorage.getItem('user_theme');
+        if (saved === 'dark' || saved === 'light') {
+          setTheme(saved);
+          return;
+        }
+      } catch (e) {}
+
+      if (window.matchMedia) {
+        setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        return;
       }
+
+      const hour = new Date().getHours();
+      setTheme(hour >= 18 || hour < 7 ? 'dark' : 'light');
     })();
 
     themeToggle.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme');
       const next = current === 'dark' ? 'light' : 'dark';
-      sessionStorage.setItem('user_theme', next);
+      try { localStorage.setItem('user_theme', next); } catch (e) {}
       setTheme(next);
     });
 
-    // افکت تایپ نام
     (function typeName() {
       const FULL_NAME = "Mohammad Reza Maleki";
       const el = document.getElementById('typedName');
       const cursor = el.querySelector('.cursor');
       let i = 0;
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = FULL_NAME;
+        el.appendChild(cursor);
+        return;
+      }
+
       function step() {
-        if (i <= FULL_NAME.length) {
-          el.textContent = FULL_NAME.slice(0, i);
-          el.appendChild(cursor);
+        el.textContent = FULL_NAME.slice(0, i);
+        el.appendChild(cursor);
+        if (i < FULL_NAME.length) {
           i++;
           setTimeout(step, 65);
         }
