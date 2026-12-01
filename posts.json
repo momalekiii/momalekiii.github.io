@@ -5,12 +5,5 @@
     "date": "2026-12-01",
     "category": "Essays",
     "content": "از هفتم اسفند ۱۴۰۳، بعد از از دست دادن بابام، خیلی چیزها توی زندگی عوض شد. با شرایط الان کشور هم فشار و سنگینیِ فضا کم نیست و بعضی وقت‌ها آدم واقعاً نمی‌دونه چطور باید امیدش رو بالا نگه داره.\n توی این مدت، چیزهایی که حالم رو بهتر می‌کنه همین کارهای ساده‌ست: یه کم قدم زدن، موزیک گوش دادن، پای سیستم نشستن و کد زدن، یا بیرون رفتن و چایی خوردن.\n همین‌ها برای یه مدتی ذهنم رو آروم می‌کنه.\nاین روزها دارم روی یه سری ایده کار می‌کنم که به نظرم باحالن. نمی‌دونم کدومشون به جایی می‌رسه و کدومشون نه، ولی گفتم همین‌جا، ساده و بی‌ادعا، یه شروع باشه.\nهمین الان هم که دارم اینا رو می‌نویسم، اینجا داره بارون میاد."
-  },
-  {
-    "id": "simple-tools-over-complexity",
-    "title": "Simple Tools Over Complexity",
-    "date": "2026-12-01",
-    "category": "Essays",
-    "content": "Good software respects the reader's time and attention.\n\nWhen I build small command-line tools in Python or explore Go, I care most about predictability, clean output, and zero clutter.\n\nA plain text essay in a quiet layout often communicates an idea better than a heavy interface."
   }
 ]
