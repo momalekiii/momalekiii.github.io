@@ -1,8 +1,9 @@
-const CACHE_NAME = "mo-site-v1";
+const CACHE_NAME = "mo-site-v2";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./post.html",
+  "./resume.html",
   "./posts.json",
   "./manifest.json"
 ];
@@ -51,7 +52,23 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first for static pages and assets
+  // Network-first for HTML pages so design/branding updates appear quickly, fallback to cache
+  if (request.mode === "navigate" || url.pathname.endsWith(".html")) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Cache-first for static assets
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
