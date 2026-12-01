@@ -178,10 +178,16 @@
     margin-bottom: 6px;
   }
 
-  .post-entry.rtl {
+  .post-entry[dir="rtl"] {
     direction: rtl;
     text-align: right;
-    font-family: "Vazirmatn", "Tahoma", sans-serif;
+    font-family: "Vazirmatn", "IRANSans", "Tahoma", sans-serif;
+  }
+
+  .post-entry[dir="ltr"] {
+    direction: ltr;
+    text-align: left;
+    font-family: "Georgia", "Charter", "Times New Roman", serif;
   }
 
   .post-trigger {
@@ -195,13 +201,13 @@
     gap: 16px;
     cursor: pointer;
     color: var(--fg);
-    text-align: inherit;
+    text-align: start;
     font-family: inherit;
   }
 
   .post-title {
     font-size: 17px;
-    line-height: 1.5;
+    line-height: 1.55;
     transition: color .15s ease;
   }
 
@@ -222,6 +228,7 @@
     font-size: 12px;
     color: var(--muted);
     white-space: nowrap;
+    unicode-bidi: isolate;
   }
 
   .chevron {
@@ -229,6 +236,10 @@
     font-size: 12px;
     color: var(--muted);
     transition: transform .25s ease, color .2s ease;
+  }
+
+  .post-entry[dir="rtl"] .chevron {
+    transform: rotate(180deg);
   }
 
   .post-entry.open .chevron {
@@ -255,8 +266,14 @@
   .post-body {
     padding-top: 14px;
     font-size: 16px;
-    line-height: 1.8;
+    line-height: 1.85;
     color: var(--dim);
+    text-align: start;
+  }
+
+  .post-entry[dir="rtl"] .post-body {
+    font-size: 15.5px;
+    line-height: 1.95;
   }
 
   .post-body p {
@@ -336,7 +353,12 @@
   @media (max-width: 520px) {
     .post-trigger {
       flex-direction: column;
+      align-items: flex-start;
       gap: 4px;
+    }
+
+    .post-entry[dir="rtl"] .post-trigger {
+      align-items: flex-start;
     }
   }
 </style>
@@ -463,12 +485,19 @@
       tick();
     })();
 
+    function detectRtl(text) {
+      return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(String(text || ''));
+    }
+
     function formatParagraphs(content) {
       return String(content || '')
         .split(/\n\s*\n/)
         .map(p => p.trim())
         .filter(Boolean)
-        .map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+        .map(p => {
+          const pRtl = detectRtl(p);
+          return `<p dir="${pRtl ? 'rtl' : 'ltr'}">${escapeHtml(p).replace(/\n/g, '<br>')}</p>`;
+        })
         .join('');
     }
 
@@ -499,11 +528,14 @@
 
         list.innerHTML = '';
         posts.forEach(post => {
-          const isPersian = /[\u0600-\u06FF]/.test(post.title + (post.content || ''));
+          const isPersian = detectRtl(post.title) || detectRtl(post.content);
+          const dir = isPersian ? 'rtl' : 'ltr';
           const isTarget = targetHash && targetHash === post.id;
 
           const li = document.createElement('li');
-          li.className = `post-entry ${isPersian ? 'rtl' : ''} ${isTarget ? 'open' : ''}`;
+          li.className = `post-entry ${isTarget ? 'open' : ''}`;
+          li.setAttribute('dir', dir);
+          li.setAttribute('lang', isPersian ? 'fa' : 'en');
           li.id = post.id;
 
           li.innerHTML = `
