@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="theme-color" content="#fafafa">
-<link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mohammad Reza Maleki</title>
 <meta name="description" content="Mohammad Reza Maleki — Software Engineer and Essays.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>𓅓</text></svg>">
+<meta name="theme-color" content="#fafafa">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230c0c0e'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='44' fill='%23fbbf24'>MO</text></svg>">
 <style>
   :root {
     --bg: #fafafa;
@@ -280,6 +280,17 @@
 
   .post-body p {
     margin: 0 0 16px 0;
+    unicode-bidi: plaintext;
+  }
+
+  .post-body p[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+  }
+
+  .post-body p[dir="ltr"] {
+    direction: ltr;
+    text-align: left;
   }
 
   .post-body p:last-child {
@@ -340,16 +351,12 @@
   }
 
   .footer-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--fg);
-  }
-
-  .glyph {
-    font-size: 16px;
-    line-height: 1;
+    font-family: "SF Mono", "JetBrains Mono", "Courier New", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
     color: var(--accent);
+    text-transform: uppercase;
   }
 
   @media (max-width: 520px) {
@@ -403,17 +410,21 @@
         <a href="https://linkedin.com/in/momalekiii" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://instagram.com/momalekiii" target="_blank" rel="noopener">Instagram</a>
       </div>
-      <span class="footer-brand"><span class="glyph" aria-hidden="true">𓅓</span> Mo</span>
+      <span class="footer-brand">MO</span>
     </footer>
   </main>
 
   <script>
     const root = document.documentElement;
     const themeToggle = document.getElementById('themeToggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
 
     function applyTheme(theme) {
       root.setAttribute('data-theme', theme);
       themeToggle.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', theme === 'dark' ? '#0c0c0e' : '#fafafa');
+      }
     }
 
     const savedTheme = localStorage.getItem('site_theme');
@@ -498,7 +509,7 @@
         .filter(Boolean)
         .map(p => {
           const pRtl = detectRtl(p);
-          return `<p dir="${pRtl ? 'rtl' : 'ltr'}">${escapeHtml(p).replace(/\n/g, '<br>')}</p>`;
+          return `<p dir="${pRtl ? 'rtl' : 'ltr'}" lang="${pRtl ? 'fa' : 'en'}">${escapeHtml(p).replace(/\n/g, '<br>')}</p>`;
         })
         .join('');
     }
@@ -572,13 +583,14 @@
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
-    if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
 
     loadPosts();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
