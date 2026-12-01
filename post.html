@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Write &amp; Edit Posts</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>𓅓</text></svg>">
+<style>
+  :root {
+    --bg: #0c0c0e;
+    --fg: #f4f4f5;
+    --dim: #a1a1aa;
+    --line: #27272a;
+    --input-bg: #141417;
+    --accent: #fbbf24;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px 80px;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    display: flex;
+    justify-content: center;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 640px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+    font-family: "SF Mono", monospace;
+  }
+  a { color: var(--dim); text-decoration: none; font-size: 13px; }
+  a:hover { color: var(--accent); }
+
+  .mode-badge {
+    display: inline-block;
+    font-family: "SF Mono", monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+
+  .field { margin-bottom: 16px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-family: "SF Mono", monospace;
+    color: var(--dim);
+    margin-bottom: 6px;
+  }
+  input, textarea {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 13px;
+    color: var(--fg);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .2s;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea {
+    min-height: 220px;
+    line-height: 1.7;
+    resize: vertical;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  button {
+    background: var(--accent);
+    color: #09090b;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  button:hover { opacity: 0.9; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--dim);
+    border: 1px solid var(--line);
+    font-weight: 400;
+  }
+  .btn-secondary:hover {
+    color: var(--fg);
+    border-color: var(--dim);
+  }
+  .btn-edit {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .status {
+    margin-top: 14px;
+    font-size: 13px;
+    font-family: "SF Mono", monospace;
+    color: var(--accent);
+    min-height: 20px;
+  }
+
+  /* Live Preview Box */
+  .preview-section {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .preview-label {
+    font-size: 12px;
+    font-family: "SF Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dim);
+    margin-bottom: 12px;
+  }
+  .preview-card {
+    background: var(--input-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 24px;
+    font-family: "Georgia", "Charter", "Times New Roman", serif;
+    line-height: 1.8;
+  }
+  .preview-card.rtl {
+    direction: rtl;
+    text-align: right;
+    font-family: "Vazirmatn", "Tahoma", sans-serif;
+  }
+  .preview-title {
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px 0;
+    color: var(--fg);
+  }
+  .preview-meta {
+    font-family: "SF Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--dim);
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .preview-card.rtl .preview-meta {
+    direction: ltr;
+    text-align: left;
+  }
+  .preview-body p {
+    font-size: 16.5px;
+    margin: 0 0 18px 0;
+    color: var(--fg);
+  }
+  .preview-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .existing-posts {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .existing-posts h2 {
+    font-size: 14px;
+    font-family: "SF Mono", monospace;
+    color: var(--dim);
+    margin: 0 0 14px 0;
+  }
+  .post-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .post-row.editing {
+    border-color: var(--accent);
+  }
+  .post-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>𓅓 Admin Console</h1>
+      <a href="index.html">← Back to site</a>
+    </header>
+
+    <div id="loginBox">
+      <div class="field">
+        <label>GitHub Repository (owner/repo)</label>
+        <input type="text" id="repoInput" value="momalekiii/momalekiii.github.io">
+      </div>
+      <div class="field">
+        <label>GitHub Personal Access Token</label>
+        <input type="password" id="tokenInput" placeholder="github_pat_...">
+      </div>
+      <button type="button" id="loginBtn">Connect &amp; Load Posts</button>
+      <div class="status" id="loginStatus"></div>
+    </div>
+
+    <div id="editorBox" class="hidden">
+      <div id="editBadge" class="mode-badge hidden">Editing existing post</div>
+
+      <div class="field">
+        <label>Title (English or فارسی)</label>
+        <input type="text" id="postTitle" placeholder="Enter essay title...">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Date (YYYY-MM-DD)</label>
+          <input type="date" id="postDate">
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <input type="text" id="postCategory" value="Essays">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Text Content (Plain text, separate paragraphs with a blank line)</label>
+        <textarea id="postContent" placeholder="Write your text here..."></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button type="button" id="publishBtn">Publish Post</button>
+        <button type="button" class="btn-secondary hidden" id="cancelEditBtn">Cancel Edit</button>
+        <button type="button" class="btn-secondary" id="logoutBtn" style="margin-left:auto;">Disconnect</button>
+      </div>
+      <div class="status" id="publishStatus"></div>
+
+      <!-- Live Preview -->
+      <div class="preview-section">
+        <div class="preview-label">Live Preview</div>
+        <div class="preview-card" id="previewCard">
+          <div class="preview-title" id="previewTitle">Untitled Post</div>
+          <div class="preview-meta" id="previewMeta"></div>
+          <div class="preview-body" id="previewBody">
+            <p style="color:var(--dim);font-style:italic;">Your formatted text preview appears here as you type.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="existing-posts">
+        <h2>Published Posts</h2>
+        <div id="postsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FILE_PATH = 'posts.json';
+    let currentSha = null;
+    let currentPosts = [];
+    let editingPostId = null;
+
+    const loginBox = document.getElementById('loginBox');
+    const editorBox = document.getElementById('editorBox');
+    const repoInput = document.getElementById('repoInput');
+    const tokenInput = document.getElementById('tokenInput');
+    const loginStatus = document.getElementById('loginStatus');
+    const publishStatus = document.getElementById('publishStatus');
+    const publishBtn = document.getElementById('publishBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const editBadge = document.getElementById('editBadge');
+
+    const titleInput = document.getElementById('postTitle');
+    const dateInput = document.getElementById('postDate');
+    const categoryInput = document.getElementById('postCategory');
+    const contentInput = document.getElementById('postContent');
+
+    const previewCard = document.getElementById('previewCard');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewMeta = document.getElementById('previewMeta');
+    const previewBody = document.getElementById('previewBody');
+
+    function updatePreview() {
+      const title = titleInput.value.trim() || 'Untitled Post';
+      const date = dateInput.value || '';
+      const category = categoryInput.value.trim();
+      const rawContent = contentInput.value;
+
+      previewTitle.textContent = title;
+      previewMeta.textContent = `${date}${category ? ' · ' + category : ''}`;
+
+      const isPersian = /[\u0600-\u06FF]/.test(title + rawContent);
+      previewCard.classList.toggle('rtl', isPersian);
+
+      const paragraphs = rawContent
+        .split(/\n\s*\n/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      if (!paragraphs.length) {
+        previewBody.innerHTML = '<p style="color:var(--dim);font-style:italic;">Your formatted text preview appears here as you type.</p>';
+      } else {
+        previewBody.innerHTML = paragraphs
+          .map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+          .join('');
+      }
+    }
+
+    [titleInput, dateInput, categoryInput, contentInput].forEach(el => {
+      el.addEventListener('input', updatePreview);
+    });
+
+    function resetEditorForm() {
+      editingPostId = null;
+      titleInput.value = '';
+      dateInput.value = new Date().toISOString().split('T')[0];
+      categoryInput.value = 'Essays';
+      contentInput.value = '';
+      publishBtn.textContent = 'Publish Post';
+      cancelEditBtn.classList.add('hidden');
+      editBadge.classList.add('hidden');
+      updatePreview();
+      renderExistingPosts();
+    }
+
+    dateInput.value = new Date().toISOString().split('T')[0];
+    updatePreview();
+
+    const savedToken = localStorage.getItem('gh_admin_token');
+    const savedRepo = localStorage.getItem('gh_admin_repo');
+    if (savedRepo) repoInput.value = savedRepo;
+    if (savedToken) {
+      tokenInput.value = savedToken;
+      connectGitHub();
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', connectGitHub);
+    cancelEditBtn.addEventListener('click', () => {
+      resetEditorForm();
+      publishStatus.textContent = '';
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('gh_admin_token');
+      tokenInput.value = '';
+      resetEditorForm();
+      editorBox.classList.add('hidden');
+      loginBox.classList.remove('hidden');
+      loginStatus.textContent = '';
+    });
+
+    async function connectGitHub() {
+      const repo = repoInput.value.trim();
+      const token = tokenInput.value.trim();
+      if (!repo || !token) {
+        loginStatus.textContent = 'Please enter repository and token.';
+        return;
+      }
+
+      loginStatus.textContent = 'Verifying access...';
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/contents/${FILE_PATH}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+
+        if (res.status === 404) {
+          currentSha = null;
+          currentPosts = [];
+        } else if (!res.ok) {
+          throw new Error(`GitHub API error: ${res.status}`);
+        } else {
+          const data = await res.json();
+          currentSha = data.sha;
+          const decoded = decodeBase64Utf8(data.content);
+          currentPosts = JSON.parse(decoded);
+        }
+
+        localStorage.setItem('gh_admin_token', token);
+        localStorage.setItem('gh_admin_repo', repo);
+
+        loginBox.classList.add('hidden');
+        editorBox.classList.remove('hidden');
+        updatePreview();
+        renderExistingPosts();
+      } catch (err) {
+        loginStatus.textContent = 'Error: Invalid token or repository permissions.';
+      }
+    }
+
+    function startEdit(id) {
+      const post = currentPosts.find(p => p.id === id);
+      if (!post) return;
+
+      editingPostId = id;
+      titleInput.value = post.title;
+      dateInput.value = post.date;
+      categoryInput.value = post.category || 'Essays';
+      contentInput.value = post.content;
+
+      publishBtn.textContent = 'Save Changes';
+      cancelEditBtn.classList.remove('hidden');
+      editBadge.classList.remove('hidden');
+      publishStatus.textContent = '';
+
+      updatePreview();
+      renderExistingPosts();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    publishBtn.addEventListener('click', async () => {
+      const title = titleInput.value.trim();
+      const date = dateInput.value;
+      const category = categoryInput.value.trim() || 'Essays';
+      const content = contentInput.value.trim();
+
+      if (!title || !content) {
+        publishStatus.textContent = 'Title and content are required.';
+        return;
+      }
+
+      let updatedPosts;
+      let commitMessage;
+
+      if (editingPostId) {
+        updatedPosts = currentPosts.map(p =>
+          p.id === editingPostId
+            ? { ...p, title, date, category, content }
+            : p
+        );
+        commitMessage = `Update: ${title}`;
+      } else {
+        const slug = title
+          .toLowerCase()
+          .replace(/[^\w\u0600-\u06FF]+/g, '-')
+          .replace(/^-+|-+$/g, '') || `post-${Date.now()}`;
+
+        const newPost = {
+          id: `${slug}-${Date.now().toString().slice(-4)}`,
+          title,
+          date,
+          category,
+          content
+        };
+        updatedPosts = [newPost, ...currentPosts];
+        commitMessage = `Publish: ${title}`;
+      }
+
+      const success = await savePostsToGitHub(updatedPosts, commitMessage);
+      if (success) {
+        resetEditorForm();
+      }
+    });
+
+    async function deletePost(id) {
+      if (!confirm('Delete this post?')) return;
+      const updatedPosts = currentPosts.filter(p => p.id !== id);
+      const success = await savePostsToGitHub(updatedPosts, `Delete post: ${id}`);
+      if (success && editingPostId === id) {
+        resetEditorForm();
+      }
+    }
+
+    async function savePostsToGitHub(postsArray, commitMessage) {
+      publishBtn.disabled = true;
+      publishStatus.textContent = 'Pushing to GitHub...';
+
+      const repo = localStorage.getItem('gh_admin_repo');
+      const token = localStorage.getItem('gh_admin_token');
+
+      try {
+        const jsonString = JSON.stringify(postsArray, null, 2);
+        const body = {
+          message: commitMessage,
+          content: encodeBase64Utf8(jsonString)
+        };
+        if (currentSha) body.sha = currentSha;
+
+        const res = await fetch(`https://api.github.com/repos/${repo}/contents/${FILE_PATH}`, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!res.ok) throw new Error('Failed to save');
+        const data = await res.json();
+        currentSha = data.content.sha;
+        currentPosts = postsArray;
+        renderExistingPosts();
+        publishStatus.textContent = 'Done! GitHub Pages will update in ~30 seconds.';
+        return true;
+      } catch (err) {
+        publishStatus.textContent = 'Failed to update GitHub. Check token permissions.';
+        return false;
+      } finally {
+        publishBtn.disabled = false;
+      }
+    }
+
+    function renderExistingPosts() {
+      const container = document.getElementById('postsList');
+      if (!currentPosts.length) {
+        container.innerHTML = '<div style="color:var(--dim);font-size:13px;">No posts yet.</div>';
+        return;
+      }
+      container.innerHTML = currentPosts.map(p => `
+        <div class="post-row ${editingPostId === p.id ? 'editing' : ''}">
+          <div>
+            <strong>${escapeHtml(p.title)}</strong>
+            <span style="color:var(--dim);font-size:12px;margin-left:8px;">${escapeHtml(p.date)}</span>
+          </div>
+          <div class="post-actions">
+            <button type="button" class="btn-edit" onclick="startEdit('${escapeHtml(p.id)}')">Edit</button>
+            <button type="button" class="btn-danger" onclick="deletePost('${escapeHtml(p.id)}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function encodeBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function decodeBase64Utf8(base64) {
+      const bin = atob(base64.replace(/\s/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>

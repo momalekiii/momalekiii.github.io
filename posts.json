@@ -1,0 +1,16 @@
+[
+  {
+    "id": "simple-tools-over-complexity",
+    "title": "Simple Tools Over Complexity",
+    "date": "2026-12-01",
+    "category": "Essays",
+    "content": "Good software respects the reader's time and attention.\n\nWhen I build small command-line tools in Python or explore Go, I care most about predictability, clean output, and zero clutter.\n\nA plain text essay in a quiet layout often communicates an idea better than a heavy interface."
+  },
+  {
+    "id": "sadegi-dar-neveshtan-va-sakhtan",
+    "title": "سادگی در نوشتن و ساختن ابزارهای کوچک",
+    "date": "2026-12-01",
+    "category": "یادداشت",
+    "content": "ابزارهای کوچک و سرراست معمولاً ماندگارتر از سیستم‌های پیچیده‌ای هستند که برای هر کار ساده چند لایه تنظیمات اضافه می‌کنند.\n\nدر این صفحه فقط متن خالص منتشر می‌شود؛ بدون تصویر، ویدیو یا حواس‌پرتی اضافه، تا تمرکز اصلی روی خودِ نوشته باشد.\n\nبعد از قرار دادن این فایل کنار index.html و post.html روی GitHub Pages، هر دو نوشته در لیست اصلی نمایش داده می‌شوند و با کلیک روی هر کدام، متن کاملش باز می‌شود."
+  }
+]
