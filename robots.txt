@@ -1,2 +1,0 @@
-User-agent: *
-Disallow: /mo-vault-9x4k2p.html
